@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>細胞進化シミュレーター | 生物の共通性と多様性</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ヘッダー: ステージ情報 + エネルギーバー -->
+    <header id="header">
+      <div id="stage-label">Stage 0: 生命誕生</div>
+      <div id="energy-container">
+        <span id="energy-label">エネルギー</span>
+        <div id="energy-bar-outer">
+          <div id="energy-bar-inner"></div>
+        </div>
+        <span id="energy-value">60</span>
+      </div>
+      <button id="knowledge-toggle" aria-label="獲得した知識を見る">📖</button>
+    </header>
+
+    <!-- メインキャンバス (細胞の可視化) -->
+    <div id="canvas-container">
+      <canvas id="cell-canvas"></canvas>
+    </div>
+
+    <!-- ナラティブ + アクションボタン -->
+    <div id="info-panel">
+      <div id="narrative-text">
+        <p>読み込み中...</p>
+      </div>
+      <div id="action-area">
+        <button id="primary-btn"   class="action-btn hidden">次へ</button>
+        <button id="secondary-btn" class="action-btn hidden">次へ</button>
+      </div>
+    </div>
+
+    <!-- 学習ポップアップ (各構造獲得時に表示) -->
+    <div id="learning-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-inner">
+        <h2 id="modal-title">知識</h2>
+        <div id="modal-content"></div>
+        <button id="modal-ok" class="action-btn">理解した！次へ ▶</button>
+      </div>
+    </div>
+
+    <!-- 獲得した知識パネル -->
+    <div id="knowledge-panel" class="hidden" role="complementary">
+      <div id="knowledge-header">
+        <h3>獲得した知識</h3>
+        <button id="close-knowledge" aria-label="閉じる">✕</button>
+      </div>
+      <ul id="knowledge-list"></ul>
+    </div>
+
+  </div><!-- #app -->
+
+  <script src="script.js"></script>
+</body>
+</html>
